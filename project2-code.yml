@@ -1,6 +1,6 @@
 ---
 - name: Deploy KPRIT static web page
-  hosts: web
+  hosts: all
   become: true
 
   tasks:
