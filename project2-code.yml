@@ -1,0 +1,53 @@
+---
+- name: PB on project
+  hosts: all
+  become: yes
+
+  tasks:
+    - name: install apache web server
+      ansible.builtin.yum:
+        name: httpd
+        state: present
+
+    - name: start apache web server
+      ansible.builtin.service:
+        name: httpd
+        state: started
+        enabled: yes
+
+    - name: create index.html file
+      ansible.builtin.file:
+        path: /var/www/html/index.html
+        state: touch
+
+    - name: write content to index.html file
+      ansible.builtin.copy:
+        content: |
+          <html>
+          <head>
+              <title>KPRIT College</title>
+          </head>
+          <body>
+              <h1>KPRIT - Kommuri Pratap Reddy Institute of Technology</h1>
+
+              <h2>Departments</h2>
+              <ul>
+                  <li>Computer Science and Engineering (CSE)</li>
+                  <li>Artificial Intelligence and Machine Learning (AI & ML)</li>
+                  <li>Electronics and Communication Engineering (ECE)</li>
+                  <li>Electrical and Electronics Engineering (EEE)</li>
+                  <li>Information Technology (IT)</li>
+                  <li>Mechanical Engineering (ME)</li>
+                  <li>Civil Engineering (CE)</li>
+              </ul>
+
+              <hr>
+
+              <footer>
+                  <p>Designed by E. Aksheya</p>
+                  <p>Roll No: 24RA1A6615</p>
+              </footer>
+          </body>
+          </html>
+        dest: /var/www/html/index.html
+   
